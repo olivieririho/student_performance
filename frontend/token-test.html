@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Token Test</title>
+</head>
+<body>
+    <h1>JWT Token Diagnostic</h1>
+    <div id="output"></div>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const output = document.getElementById('output');
+        
+        function log(msg) {
+            output.innerHTML += '<p>' + msg + '</p>';
+            console.log(msg);
+        }
+        
+        async function runDiagnostics() {
+            log('<h2>Starting Diagnostics...</h2>');
+            
+            // 1. Check localStorage
+            const token = localStorage.getItem('token');
+            const user = localStorage.getItem('user');
+            
+            log('<h3>1. localStorage Check:</h3>');
+            log('Token exists: ' + (token ? 'YES' : 'NO'));
+            if (token) {
+                log('Token (first 50 chars): ' + token.substring(0, 50) + '...');
+                // Try to decode JWT payload
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    log('Token payload: ' + JSON.stringify(payload));
+                    log('Token exp: ' + new Date(payload.exp * 1000).toLocaleString());
+                } catch (e) {
+                    log('Could not decode token: ' + e.message);
+                }
+            }
+            log('User: ' + (user ? user : 'NONE'));
+            
+            // 2. Test backend connection
+            log('<h3>2. Backend Connection:</h3>');
+            try {
+                const health = await fetch(API_BASE_URL.replace('/api', '') + '/health');
+                log('Health check: ' + health.status + ' ' + (health.ok ? 'OK' : 'FAIL'));
+            } catch (e) {
+                log('Health check ERROR: ' + e.message);
+            }
+            
+            // 3. Test auth check
+            try {
+                const authCheck = await fetch(API_BASE_URL + '/check-auth');
+                const authData = await authCheck.json();
+                log('Auth system: ' + JSON.stringify(authData));
+            } catch (e) {
+                log('Auth check ERROR: ' + e.message);
+            }
+            
+            // 4. Test token if exists
+            if (token) {
+                log('<h3>3. Token Validation:</h3>');
+                try {
+                    const response = await fetch(API_BASE_URL + '/test-token', {
+                        headers: {
+                            'Authorization': 'Bearer ' + token
+                        }
+                    });
+                    const data = await response.json();
+                    log('Token test status: ' + response.status);
+                    log('Token test result: ' + JSON.stringify(data));
+                } catch (e) {
+                    log('Token test ERROR: ' + e.message);
+                }
+            }
+            
+            log('<h2>Diagnostics Complete</h2>');
+            
+            if (!token) {
+                log('<p style="color:red"><b>No token found. Please login first at:</b></p>');
+                log('<a href="index.html">Go to Login Page</a>');
+            }
+        }
+        
+        runDiagnostics();
+    </script>
+</body>
+</html>
