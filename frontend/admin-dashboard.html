@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Student Performance System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Mobile Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudentPro</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('users')">
+                    <i class="fas fa-users"></i>
+                    <span>Manage Users</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('subjects')">
+                    <i class="fas fa-book"></i>
+                    <span>Manage Subjects</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('teachers')">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Manage Teachers</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('reports')">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminNameSidebar">Admin</span>
+                </div>
+                <button class="logout-btn" onclick="logout()" style="margin-bottom: 5px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+                <button class="logout-btn" onclick="clearSessionAndRelogin()" style="background: #6c757d; font-size: 12px;">
+                    <i class="fas fa-redo"></i>
+                    <span>Clear & Relogin</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="refresh-btn" onclick="refreshDashboard()">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </header>
+        
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="content-section">
+            <h2><i class="fas fa-chart-line"></i> System Overview</h2>
+            
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card primary">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-content">
+                        <h3>Total Users</h3>
+                        <div class="value" id="totalUsers">0</div>
+                        <p class="stat-label">Registered accounts</p>
+                        <div class="stat-trend"><i class="fas fa-arrow-up"></i> +12% this month</div>
+                    </div>
+                </div>
+                <div class="stat-card success">
+                    <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="stat-content">
+                        <h3>Total Students</h3>
+                        <div class="value" id="totalStudents">0</div>
+                        <p class="stat-label">Active students</p>
+                        <div class="stat-trend"><i class="fas fa-arrow-up"></i> +8% this month</div>
+                    </div>
+                </div>
+                <div class="stat-card warning">
+                    <div class="stat-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div class="stat-content">
+                        <h3>Total Teachers</h3>
+                        <div class="value" id="totalTeachers">0</div>
+                        <p class="stat-label">Faculty members</p>
+                        <div class="stat-trend"><i class="fas fa-arrow-up"></i> +2 this month</div>
+                    </div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-icon"><i class="fas fa-book"></i></div>
+                    <div class="stat-content">
+                        <h3>Total Subjects</h3>
+                        <div class="value" id="totalSubjects">0</div>
+                        <p class="stat-label">Available courses</p>
+                        <div class="stat-trend"><i class="fas fa-equals"></i> No change</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Performance Metrics -->
+            <div class="dashboard-metrics">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3><i class="fas fa-graduation-cap"></i> Academic Performance</h3>
+                        <span class="metric-badge good">Excellent</span>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value">85%</div>
+                        <p class="metric-label">Average GPA across all students</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3><i class="fas fa-calendar-check"></i> Attendance Rate</h3>
+                        <span class="metric-badge good">Good</span>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value">92%</div>
+                        <p class="metric-label">Overall attendance this semester</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill success" style="width: 92%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3><i class="fas fa-robot"></i> AI Risk Analysis</h3>
+                        <span class="metric-badge warning">Attention</span>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value">15%</div>
+                        <p class="metric-label">Students at high risk level</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill warning" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <h3><i class="fas fa-database"></i> System Health</h3>
+                        <span class="metric-badge good">Optimal</span>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-value">99.9%</div>
+                        <p class="metric-label">System uptime this month</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill success" style="width: 99.9%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Widgets Grid -->
+            <div class="dashboard-widgets">
+                <div class="widget">
+                    <h3><i class="fas fa-bell"></i> Recent Activity</h3>
+                    <div id="recentActivity" class="activity-list">
+                        <p class="no-data">No recent activity</p>
+                    </div>
+                </div>
+                <div class="widget">
+                    <h3><i class="fas fa-exclamation-triangle"></i> System Alerts</h3>
+                    <div id="systemAlerts" class="alert-list">
+                        <p class="no-data">No alerts</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="showSection('users')">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Add User</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('subjects')">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Add Subject</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('teachers')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Add Teacher</span>
+                    </button>
+                    <button class="action-btn" onclick="generateUserReport()">
+                        <i class="fas fa-file-download"></i>
+                        <span>Generate Report</span>
+                    </button>
+                    <button class="action-btn" onclick="refreshDashboard()">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Refresh Data</span>
+                    </button>
+                    <button class="action-btn" onclick="showSection('settings')">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Users Section -->
+        <div id="usersSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-users"></i> Manage Users</h2>
+                <div class="section-actions">
+                    <input type="text" id="userSearch" placeholder="Search users..." onkeyup="filterUsers()">
+                    <button onclick="showAddUserForm()"><i class="fas fa-plus"></i> Add New User</button>
+                    <button onclick="exportUsers()"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterByRole('all')">All</button>
+                <button class="filter-btn" onclick="filterByRole('student')">Students</button>
+                <button class="filter-btn" onclick="filterByRole('teacher')">Teachers</button>
+                <button class="filter-btn" onclick="filterByRole('admin')">Admins</button>
+            </div>
+            
+            <div id="addUserForm" class="form-panel" style="display: none;">
+                <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+                <form id="addUserFormElement">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newUserName"><i class="fas fa-user"></i> Name</label>
+                            <input type="text" id="newUserName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newUserEmail"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="newUserEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newUserPassword"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="newUserPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newUserRole"><i class="fas fa-user-tag"></i> Role</label>
+                            <select id="newUserRole" required onchange="toggleRoleFields()">
+                                <option value="">Select Role</option>
+                                <option value="student">Student</option>
+                                <option value="teacher">Teacher</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row" id="studentFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="studentDob">Date of Birth</label>
+                            <input type="date" id="studentDob">
+                        </div>
+                    </div>
+                    <div class="form-row" id="teacherFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="teacherDept">Department</label>
+                            <input type="text" id="teacherDept">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Create User</button>
+                        <button type="button" onclick="hideAddUserForm()" class="btn-secondary"><i class="fas fa-times"></i> Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Subjects Section -->
+        <div id="subjectsSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-book"></i> Manage Subjects</h2>
+                <div class="section-actions">
+                    <input type="text" id="subjectSearch" placeholder="Search subjects..." onkeyup="filterSubjects()">
+                    <button onclick="showAddSubjectForm()"><i class="fas fa-plus"></i> Add New Subject</button>
+                    <button onclick="exportSubjects()"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            
+            <div id="addSubjectForm" class="form-panel" style="display: none;">
+                <h3><i class="fas fa-plus-circle"></i> Add New Subject</h3>
+                <form id="addSubjectFormElement">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subjectName"><i class="fas fa-book"></i> Subject Name</label>
+                            <input type="text" id="subjectName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectCode"><i class="fas fa-code"></i> Subject Code</label>
+                            <input type="text" id="subjectCode" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subjectCredits"><i class="fas fa-star"></i> Credits</label>
+                            <input type="number" id="subjectCredits" value="3" min="1" max="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjectDescription"><i class="fas fa-align-left"></i> Description</label>
+                            <input type="text" id="subjectDescription">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Create Subject</button>
+                        <button type="button" onclick="hideAddSubjectForm()" class="btn-secondary"><i class="fas fa-times"></i> Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Code</th>
+                            <th>Credits</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsTable"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Teachers Section -->
+        <div id="teachersSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-chalkboard-teacher"></i> Manage Teachers</h2>
+                <div class="section-actions">
+                    <input type="text" id="teacherSearch" placeholder="Search teachers..." onkeyup="filterTeachers()">
+                    <button onclick="showAddTeacherForm()"><i class="fas fa-plus"></i> Add New Teacher</button>
+                    <button onclick="exportTeachers()"><i class="fas fa-download"></i> Export</button>
+                </div>
+            </div>
+            
+            <div id="addTeacherForm" class="form-panel" style="display: none;">
+                <h3><i class="fas fa-user-plus"></i> Add New Teacher</h3>
+                <form id="addTeacherFormElement">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherName"><i class="fas fa-user"></i> Name</label>
+                            <input type="text" id="teacherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherEmail"><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" id="teacherEmail" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherPassword"><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="teacherPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teacherDepartment"><i class="fas fa-building"></i> Department</label>
+                            <input type="text" id="teacherDepartment" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="teacherId"><i class="fas fa-id-card"></i> Teacher ID</label>
+                            <input type="text" id="teacherId" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Create Teacher</button>
+                        <button type="button" onclick="hideAddTeacherForm()" class="btn-secondary"><i class="fas fa-times"></i> Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Teacher ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teachersTable"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Reports Section -->
+        <div id="reportsSection" class="content-section" style="display: none;">
+            <h2><i class="fas fa-file-alt"></i> System Reports</h2>
+            <div class="reports-grid">
+                <div class="report-card">
+                    <i class="fas fa-users"></i>
+                    <h3>User Report</h3>
+                    <p>Generate comprehensive user statistics and reports</p>
+                    <button onclick="generateUserReport()"><i class="fas fa-download"></i> Download</button>
+                </div>
+                <div class="report-card">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Performance Report</h3>
+                    <p>Student performance analysis and trends</p>
+                    <button onclick="generatePerformanceReport()"><i class="fas fa-download"></i> Download</button>
+                </div>
+                <div class="report-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Attendance Report</h3>
+                    <p>Attendance statistics and patterns</p>
+                    <button onclick="generateAttendanceReport()"><i class="fas fa-download"></i> Download</button>
+                </div>
+                <div class="report-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Analysis Report</h3>
+                    <p>AI risk prediction analysis summary</p>
+                    <button onclick="generateAIReport()"><i class="fas fa-download"></i> Download</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Settings Section -->
+        <div id="settingsSection" class="content-section" style="display: none;">
+            <h2><i class="fas fa-cog"></i> System Settings</h2>
+            <div class="settings-grid">
+                <div class="setting-card">
+                    <h3><i class="fas fa-database"></i> Database Settings</h3>
+                    <p>Configure database connection parameters</p>
+                    <button onclick="showDatabaseSettings()">Configure</button>
+                </div>
+                <div class="setting-card">
+                    <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                    <p>Manage security policies and access controls</p>
+                    <button onclick="showSecuritySettings()">Configure</button>
+                </div>
+                <div class="setting-card">
+                    <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                    <p>Configure system notifications and alerts</p>
+                    <button onclick="showNotificationSettings()">Configure</button>
+                </div>
+                <div class="setting-card">
+                    <h3><i class="fas fa-sliders-h"></i> AI Settings</h3>
+                    <p>Adjust AI prediction thresholds and parameters</p>
+                    <button onclick="showAISettings()">Configure</button>
+                </div>
+            </div>
+        </div>
+    </div>
+        </main>
+    </div>
+    
+    <script src="admin-dashboard.js?v=3"></script>
+</body>
+</html>

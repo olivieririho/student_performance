@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Student Performance System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- Mobile Sidebar Overlay -->
+        <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>StudentPro</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('dashboard')">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('marks')">
+                    <i class="fas fa-pen"></i>
+                    <span>My Marks</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('attendance')">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('feedback')">
+                    <i class="fas fa-robot"></i>
+                    <span>AI Feedback</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('profile')">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i class="fas fa-user-graduate"></i>
+                    <span id="studentNameSidebar">Student</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="refresh-btn" onclick="refreshDashboard()">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </header>
+        
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="content-section">
+                <h2><i class="fas fa-chart-line"></i> Dashboard Overview</h2>
+                
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <h3>Welcome back, <span id="studentWelcomeName">Student</span>!</h3>
+                        <p>Student ID: <span id="studentIdDisplay">-</span></p>
+                    </div>
+                    <div class="welcome-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-content">
+                            <h3>GPA</h3>
+                            <div class="value" id="gpaValue">0.0</div>
+                            <p class="stat-label">Current Grade Point</p>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> Keep it up!</div>
+                        </div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-content">
+                            <h3>Attendance</h3>
+                            <div class="value" id="attendanceValue">0%</div>
+                            <p class="stat-label">Attendance Rate</p>
+                            <div class="stat-trend neutral"><i class="fas fa-minus"></i> Stay consistent</div>
+                        </div>
+                    </div>
+                    <div class="stat-card info">
+                        <div class="stat-icon"><i class="fas fa-book"></i></div>
+                        <div class="stat-content">
+                            <h3>Total Subjects</h3>
+                            <div class="value" id="subjectsValue">0</div>
+                            <p class="stat-label">Enrolled subjects</p>
+                            <div class="stat-trend neutral"><i class="fas fa-minus"></i> Current semester</div>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                        <div class="stat-content">
+                            <h3>Total Exams</h3>
+                            <div class="value" id="examsValue">0</div>
+                            <p class="stat-label">Exams taken</p>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> Good progress</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Latest AI Feedback -->
+                <div id="latestFeedback" class="widget" style="margin-top: 20px;">
+                    <h3><i class="fas fa-robot"></i> Latest AI Feedback</h3>
+                    <div id="feedbackContent">
+                        <p class="no-data">No feedback available yet</p>
+                    </div>
+                </div>
+            </div>
+        
+        <!-- Marks Section -->
+        <div id="marksSection" class="content-section" style="display: none;">
+            <div class="section-header compact">
+                <h2><i class="fas fa-pen"></i> My Academic Performance</h2>
+                <div class="section-actions">
+                    <button onclick="refreshMarks()" class="btn-sm"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="compact-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Exam Type</th>
+                            <th>Marks</th>
+                            <th>Percentage</th>
+                            <th>Semester</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marksTable"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Attendance Section -->
+        <div id="attendanceSection" class="content-section" style="display: none;">
+            <div class="section-header compact">
+                <h2><i class="fas fa-calendar-check"></i> Attendance Records</h2>
+                <div class="section-actions">
+                    <button onclick="refreshAttendance()" class="btn-sm"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="compact-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTable"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Feedback Section -->
+        <div id="feedbackSection" class="content-section" style="display: none;">
+            <div class="section-header compact">
+                <h2><i class="fas fa-robot"></i> AI Feedback History</h2>
+                <div class="section-actions">
+                    <button onclick="refreshFeedback()" class="btn-sm"><i class="fas fa-sync-alt"></i> Refresh</button>
+                </div>
+            </div>
+            <div id="feedbackHistory"></div>
+        </div>
+        
+        <!-- Profile Section -->
+        <div id="profileSection" class="content-section" style="display: none;">
+            <div class="section-header compact">
+                <h2><i class="fas fa-user"></i> My Profile</h2>
+            </div>
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3 id="profileName">Student Name</h3>
+                        <p id="profileStudentId">Student ID: -</p>
+                        <p id="profileEmail">Email: -</p>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <span class="stat-label">GPA</span>
+                        <span class="stat-value" id="profileGPA">-</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="stat-label">Attendance</span>
+                        <span class="stat-value" id="profileAttendance">-</span>
+                    </div>
+                    <div class="profile-stat">
+                        <span class="stat-label">Subjects</span>
+                        <span class="stat-value" id="profileSubjects">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </main>
+    </div>
+    
+    <script src="student-dashboard.js"></script>
+</body>
+</html>
